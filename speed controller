@@ -1,0 +1,13 @@
+int motor = 9;
+int pot = A0;
+
+void setup() {
+  pinMode(motor, OUTPUT);
+}
+
+void loop() {
+  int value = analogRead(pot);
+  int speed = map(value, 0, 1023, 0, 255);
+
+  analogWrite(motor, speed);
+}
